@@ -1,0 +1,12 @@
+{
+  "name": "drf-playground-e2e",
+  "private": true,
+  "description": "Browser smoke test of the in-browser (Pyodide) playground",
+  "type": "module",
+  "scripts": {
+    "smoke": "node smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

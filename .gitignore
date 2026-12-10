@@ -15,3 +15,6 @@ staticfiles/
 
 # GitHub Pages build output
 _site/
+
+# Browser smoke test
+node_modules/
