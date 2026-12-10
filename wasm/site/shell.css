@@ -1,0 +1,159 @@
+:root {
+  --bar-bg: #e9edf1;
+  --bar-fg: #1c2733;
+  --muted: #5a6776;
+  --field-bg: #ffffff;
+  --line: #c7cfd8;
+  --accent: #a30000; /* Django REST framework red */
+  --error: #a30000;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bar-bg: #1a2129;
+    --bar-fg: #e3e8ee;
+    --muted: #9aa6b4;
+    --field-bg: #0f151b;
+    --line: #34404c;
+    --accent: #ff6b6b;
+    --error: #ff8a8a;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bar-bg);
+  color: var(--bar-fg);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-weight: 650;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.address {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.address input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0.6rem;
+  font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: inherit;
+  background: var(--field-bg);
+  border: 1px solid var(--line);
+  border-radius: 6px 0 0 6px;
+}
+
+.address button {
+  border-radius: 0 6px 6px 0;
+  border-left: 0;
+}
+
+button {
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: var(--field-bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.source {
+  color: var(--muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+main {
+  position: relative;
+  flex: 1;
+}
+
+iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+}
+
+.status {
+  max-width: 34rem;
+  margin: 18vh auto 0;
+  padding: 0 1.25rem;
+}
+
+.status-step {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.status-step::after {
+  content: "…";
+}
+
+.status.failed .status-step {
+  color: var(--error);
+}
+
+.status.failed .status-step::after {
+  content: "";
+}
+
+.status-note {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 600px) {
+  .source {
+    display: none;
+  }
+}

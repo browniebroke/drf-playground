@@ -1,0 +1,35 @@
+name: GitHub Pages
+
+# Builds the in-browser (Pyodide) version of the playground and publishes it to the gh-pages branch.
+# Repository settings: Pages > Build and deployment > Source: "Deploy from a branch", gh-pages, / (root).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run python wasm/build.py _site
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: _site
+          branch: gh-pages
+          # Keep the PR previews deployed by preview.yml, and don't force-push over them.
+          clean-exclude: pr-preview
+          force: false

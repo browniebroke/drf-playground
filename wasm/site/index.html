@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DRF Playground</title>
+    <meta
+      name="description"
+      content="A Django REST Framework demo API running entirely in your browser, on Python compiled to WebAssembly."
+    />
+    <link rel="stylesheet" href="./shell.css" />
+    <script type="module" src="./shell.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="./" title="Start over from the API root">DRF Playground</a>
+      <form class="address" id="address">
+        <label class="visually-hidden" for="path">Path</label>
+        <input id="path" name="path" spellcheck="false" autocomplete="off" value="/api/v1/" disabled />
+        <button type="submit" disabled>Go</button>
+      </form>
+      <button type="button" id="reset" disabled title="Restore the sample data and log out">Reset data</button>
+      <a class="source" href="https://github.com/browniebroke/drf-playground">Source</a>
+    </header>
+    <main>
+      <div class="status" id="status" role="status">
+        <p class="status-step" id="status-step">Starting</p>
+        <p class="status-note">
+          Django runs in this tab, on Python compiled to WebAssembly. The first visit downloads about 20&nbsp;MB.
+        </p>
+        <p class="status-note">
+          Sign in as <code>admin</code> or <code>reader</code>, password <code>password</code>. Changes stay in this
+          tab and are lost on reload.
+        </p>
+      </div>
+      <iframe id="app" title="DRF Playground API" hidden></iframe>
+    </main>
+  </body>
+</html>

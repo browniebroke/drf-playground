@@ -12,3 +12,6 @@ wheels/
 # Django
 db.sqlite3
 staticfiles/
+
+# GitHub Pages build output
+_site/
