@@ -1,13 +1,13 @@
 {
   "pyodide": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/",
   "requirements": [
+    "wheels/506e1b292f63/djangorestframework-3.18.3-py3-none-any.whl",
     "django==6.1.4",
     "django-filter==26.2",
-    "djangorestframework==3.18.3",
-    "drf-spectacular==0.30",
+    "drf-spectacular==0.30.0",
     "tzdata"
   ],
-  "app": "app-0f33a65ce967.zip",
-  "db": "db-f3aebd8a14c3.sqlite3",
-  "commit": "61b228a"
+  "app": "app-9033fb696ec8.zip",
+  "db": "db-ecc020e7292e.sqlite3",
+  "commit": "0b13b64"
 }
