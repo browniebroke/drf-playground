@@ -7,7 +7,9 @@ let pristineDb;
 const progress = (text) => postMessage({ type: "progress", text });
 
 const ready = (async () => {
-  const info = await (await fetch("./build-info.json", { cache: "no-store" })).json();
+  const info = await (
+    await fetch("./build-info.json", { cache: "no-store" })
+  ).json();
 
   progress("Downloading Python");
   const { loadPyodide } = await import(`${info.pyodide}pyodide.mjs`);
@@ -23,7 +25,10 @@ const ready = (async () => {
   await pyodide.pyimport("micropip").install(info.requirements);
 
   progress("Loading the playground");
-  const [app, db] = await Promise.all([fetchBytes(info.app), fetchBytes(info.db)]);
+  const [app, db] = await Promise.all([
+    fetchBytes(info.app),
+    fetchBytes(info.db),
+  ]);
   pyodide.unpackArchive(app.buffer, "zip", { extractDir: "/app" });
   pristineDb = db;
   pyodide.FS.mkdirTree("/data");
@@ -53,27 +58,55 @@ onmessage = async (event) => {
     }
   } catch (error) {
     const body = new TextEncoder().encode(String(error));
-    port.postMessage({ status: 500, headers: [["content-type", "text/plain; charset=utf-8"]], body });
+    port.postMessage({
+      status: 500,
+      headers: [["content-type", "text/plain; charset=utf-8"]],
+      body,
+    });
   }
 };
 
-function handle({ method, scriptName, path, query, headers, body, scheme, host }) {
+function handle({
+  method,
+  scriptName,
+  path,
+  query,
+  headers,
+  body,
+  scheme,
+  host,
+}) {
   const pyHeaders = pyodide.toPy(headers);
-  const result = bridge.handle(method, scriptName, path, query, pyHeaders, body, scheme, host);
+  const result = bridge.handle(
+    method,
+    scriptName,
+    path,
+    query,
+    pyHeaders,
+    body,
+    scheme,
+    host,
+  );
   const [headersProxy, bodyProxy] = [result.get(1), result.get(2)];
   try {
     // Copy the body out of the Python heap through the buffer protocol.
     const buffer = bodyProxy.getBuffer("u8");
     const responseBody = buffer.data.slice();
     buffer.release();
-    return { status: result.get(0), headers: headersProxy.toJs(), body: responseBody };
+    return {
+      status: result.get(0),
+      headers: headersProxy.toJs(),
+      body: responseBody,
+    };
   } finally {
-    for (const proxy of [result, headersProxy, bodyProxy, pyHeaders]) proxy.destroy();
+    for (const proxy of [result, headersProxy, bodyProxy, pyHeaders])
+      proxy.destroy();
   }
 }
 
 async function fetchBytes(name) {
   const response = await fetch(`./${name}`);
-  if (!response.ok) throw new Error(`Failed to download ${name}: HTTP ${response.status}`);
+  if (!response.ok)
+    throw new Error(`Failed to download ${name}: HTTP ${response.status}`);
   return new Uint8Array(await response.arrayBuffer());
 }

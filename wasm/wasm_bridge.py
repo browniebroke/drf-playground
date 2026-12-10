@@ -14,6 +14,9 @@ import sys
 from http.cookies import SimpleCookie
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "drf_playground.settings_wasm")
+# Pyodide's event loop (WebLoop) is always reported as running, so Django would refuse every database query
+# with SynchronousOnlyOperation. Everything runs on a single thread here, so the check guards nothing.
+os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
 
 import django
 

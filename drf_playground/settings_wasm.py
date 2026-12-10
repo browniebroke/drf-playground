@@ -27,6 +27,9 @@ STORAGES = {
     "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
 }
 
+# The app is shown in an iframe of the page shell, on the same origin.
+X_FRAME_OPTIONS = "SAMEORIGIN"
+
 # The app is mounted under a per-tab prefix (``SCRIPT_NAME``), so these must be reversed rather than hardcoded.
 LOGIN_REDIRECT_URL = reverse_lazy("api-root", kwargs={"version": "v1"})
 LOGOUT_REDIRECT_URL = LOGIN_REDIRECT_URL

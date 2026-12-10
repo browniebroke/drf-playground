@@ -37,7 +37,10 @@ navigator.serviceWorker.addEventListener("message", async (event) => {
     port.postMessage({ handled: false });
     return;
   }
-  const reply = await callWorker(event.data, event.data.body ? [event.data.body.buffer] : []);
+  const reply = await callWorker(
+    event.data,
+    event.data.body ? [event.data.body.buffer] : [],
+  );
   port.postMessage({ handled: true, ...reply }, [reply.body.buffer]);
 });
 navigator.serviceWorker.startMessages();
@@ -45,7 +48,9 @@ navigator.serviceWorker.startMessages();
 function currentPath() {
   try {
     const { pathname, search } = frame.contentWindow.location;
-    return pathname.startsWith(appPrefix) ? pathname.slice(appPrefix.length) + search : null;
+    return pathname.startsWith(appPrefix)
+      ? pathname.slice(appPrefix.length) + search
+      : null;
   } catch {
     return null; // navigated to another site
   }
@@ -77,13 +82,20 @@ resetButton.addEventListener("click", async () => {
 
 async function start() {
   if (!("serviceWorker" in navigator)) {
-    throw new Error("This browser doesn't support service workers, or they are disabled (private browsing?).");
+    throw new Error(
+      "This browser doesn't support service workers, or they are disabled (private browsing?).",
+    );
   }
   await navigator.serviceWorker.register("./sw.js");
   await navigator.serviceWorker.ready;
   await workerReady;
 
-  for (const control of [pathInput, address.querySelector("button"), resetButton]) control.disabled = false;
+  for (const control of [
+    pathInput,
+    address.querySelector("button"),
+    resetButton,
+  ])
+    control.disabled = false;
   status.hidden = true;
   frame.hidden = false;
   open(decodeURIComponent(location.hash.slice(1)) || DEFAULT_PATH);
