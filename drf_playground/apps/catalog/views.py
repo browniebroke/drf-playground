@@ -84,6 +84,20 @@ class GenreDetailView(
         return self.destroy(request, *args, **kwargs)
 
 
+class GenreOrderingAllView(generics.ListAPIView):
+    """``ordering_fields = "__all__"`` with an annotation using Django's default alias (``books__count``).
+
+    Reproduces encode/django-rest-framework#10073: the browsable API's "Ordering" menu renders the annotation's
+    label as a list (``['Books', 'Count'] - ascending``) instead of ``Books Count - ascending``.
+    """
+
+    queryset = Genre.objects.annotate(Count("books"))
+    serializer_class = GenreSerializer
+    pagination_class = None
+    filter_backends = [filters.OrderingFilter]
+    ordering_fields = "__all__"
+
+
 # --- Authors / Books / Copies: ViewSets ------------------------------------------------------------------------
 
 

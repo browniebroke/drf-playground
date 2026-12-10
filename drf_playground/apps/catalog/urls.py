@@ -14,5 +14,6 @@ urlpatterns = [
     path("publishers/", views.PublisherListCreateView.as_view(), name="publisher-list"),
     path("publishers/<int:pk>/", views.PublisherDetailView.as_view(), name="publisher-detail"),
     path("genres/", views.GenreListView.as_view(), name="genre-list"),
+    path("genres-ordering-all/", views.GenreOrderingAllView.as_view(), name="genre-ordering-all"),
     path("genres/<slug:slug>/", views.GenreDetailView.as_view(), name="genre-detail"),
 ]
