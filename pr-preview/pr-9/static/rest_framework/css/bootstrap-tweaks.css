@@ -1,0 +1,308 @@
+/*
+
+This CSS file contains some tweaks specific to the included Bootstrap theme.
+It's separate from `style.css` so that it can be easily overridden by replacing
+a single block in the template.
+
+*/
+
+:root {
+  --bs-link-color: #A30000;
+  --bs-link-color-rgb: 163, 0, 0;
+  --bs-link-hover-color: #C20000;
+  --bs-link-hover-color-rgb: 194, 0, 0;
+  --bs-body-font-size: 14px;
+  --bs-body-line-height: 1.43;
+  --bs-body-color: #333333;
+  --bs-body-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.form-actions {
+  background: transparent;
+  border-top-color: transparent;
+  padding-top: 0;
+  text-align: right;
+}
+
+[id$="generic-content-form"] textarea {
+  font-family:Consolas,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New, monospace;
+  font-size: 80%;
+}
+
+.navbar-dark .brand a {
+  color: #999999;
+}
+.navbar-dark .brand:hover a {
+  color: white;
+  text-decoration: none;
+}
+
+/* custom navigation styles */
+.navbar {
+  width: 100%;
+  position: fixed;
+  left: 0;
+  top: 0;
+}
+
+.navbar {
+  background: #2C2C2C;
+  color: white;
+  border: none;
+  border-top: 5px solid #A30000;
+  border-radius: 0px;
+  min-height: 50px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.navbar .navbar-brand {
+  color: #9D9D9D;
+}
+
+.navbar .navbar-brand:hover {
+  color: white;
+}
+
+.navbar .navbar-nav .nav-link, .navbar .navbar-text, .navbar .nav-link.dropdown-toggle {
+  color: white;
+  line-height: 50px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.navbar .dropdown-menu .dropdown-item {
+  color: #A30000;
+}
+
+.navbar .dropdown-menu .dropdown-item:hover {
+  background: #EEEEEE;
+  color: #C20000;
+}
+
+ul.breadcrumb {
+  margin: 70px 0 0 0;
+  padding: 8px 15px;
+  background-color: #F5F5F5;
+  border-radius: 4px;
+}
+
+.breadcrumb-item.active a {
+  color: #777;
+}
+
+.pagination>.disabled>a,
+.pagination>.disabled>a:hover,
+.pagination>.disabled>a:focus {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pager>.disabled>a,
+.pager>.disabled>a:hover,
+.pager>.disabled>a:focus {
+  pointer-events: none;
+}
+
+.pager .page-link {
+  border-radius: 15px;
+}
+
+.pager .next {
+  margin-left: 10px;
+}
+
+/*=== dabapps bootstrap styles ====*/
+
+html {
+  width:100%;
+  background: none;
+}
+
+/*body, .navbar .container-fluid {
+  max-width: 1150px;
+  margin: 0 auto;
+}*/
+
+body {
+  background: url("../img/grid.png") repeat-x;
+  background-attachment: fixed;
+}
+
+#content {
+  margin: 0;
+  padding-bottom: 60px;
+}
+
+/* sticky footer and footer */
+html, body {
+  height: 100%;
+}
+
+.wrapper {
+  position: relative;
+  top: 0;
+  left: 0;
+  padding-top: 60px;
+  margin: -60px 0;
+  min-height: 100%;
+}
+
+.form-switcher {
+  margin-bottom: 0;
+}
+
+.tab-content {
+  margin-bottom: 20px;
+}
+
+.tab-content .form-actions {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.tab-content form {
+  margin-bottom: 0;
+}
+
+.nav-tabs {
+  border: 0;
+  flex-direction: row-reverse;
+}
+
+.nav-tabs .nav-link {
+  margin-right: 0;
+}
+
+.nav-tabs .nav-link.active {
+  background: var(--bs-light);
+  border-bottom-color: var(--bs-light);
+}
+
+.nav-tabs .nav-link.active:hover {
+  background: var(--bs-light);
+}
+
+.tabbable.first-tab-active .tab-content {
+  border-top-right-radius: 0;
+}
+
+footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  clear: both;
+  z-index: 10;
+  height: 60px;
+  width: 95%;
+  margin: 0 2.5%;
+}
+
+footer p {
+  text-align: center;
+  color: gray;
+  border-top: 1px solid #DDDDDD;
+  padding-top: 10px;
+}
+
+footer a {
+  color: gray !important;
+  font-weight: bold;
+}
+
+footer a:hover {
+  color: gray;
+}
+
+.page-header {
+  border-bottom: none;
+  padding-bottom: 0px;
+  margin: 0;
+}
+
+.page-header h1 {
+  margin: 20px 0 10px;
+}
+
+/* custom general page styles */
+.hero-unit h1, .hero-unit h2 {
+  color: #A30000;
+}
+
+body a {
+  color: #A30000;
+  text-decoration: none;
+}
+
+body a:hover {
+  color: #c20000;
+  text-decoration: underline;
+}
+
+.btn:hover, .nav-link:hover, .page-link:hover, .dropdown-item:hover, .list-group-item:hover, .navbar-brand:hover {
+  text-decoration: none;
+}
+
+.request-info {
+  clear:both;
+}
+
+.horizontal-checkbox label {
+  padding-top: 0;
+}
+
+.horizontal-checkbox label {
+  padding-top: 0 !important;
+}
+
+.horizontal-checkbox .form-check {
+  padding-left: 0;
+  padding-top: 7px;
+}
+
+.horizontal-checkbox .form-check-input {
+  float: left;
+  margin-left: 0;
+}
+
+.modal-footer form {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.pagination {
+  margin: 5px 0 10px 0;
+  /* Keep pagination links Bootstrap blue rather than the DRF red link colour */
+  --bs-pagination-color: var(--bs-primary);
+  --bs-pagination-hover-color: var(--bs-primary-text-emphasis);
+}
+
+/* Restore the Bootstrap 3 look of preformatted text blocks */
+pre {
+  display: block;
+  padding: 9.5px;
+  color: #333333;
+  word-break: break-all;
+  word-wrap: break-word;
+  background-color: #F5F5F5;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+}
+
+/* Bootstrap 3 style form labels */
+.form-horizontal .col-form-label {
+  font-weight: bold;
+  text-align: right;
+}
+
+.form-horizontal legend.col-form-label {
+  font-weight: 300;
+}
+
+.form-label, legend {
+  font-weight: bold;
+}
+
+.has-error .col-form-label, .has-error .form-label {
+  color: var(--bs-form-invalid-color);
+}
