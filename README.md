@@ -47,6 +47,10 @@ cd wasm/e2e && npm ci && npx playwright install chromium && cd ../..
 node wasm/e2e/smoke.mjs http://localhost:8001/
 ```
 
+The browser installs Django, DRF and the other pure-Python packages at the versions locked in `uv.lock`. A package
+taken from somewhere other than PyPI with `[tool.uv] sources` (a fork, a branch) is built into a wheel shipped with
+the site, so the browser runs the same code as the server.
+
 Things that behave differently from the server version: data lives in the tab and resets on reload (or with
 "Reset data"), the session is per tab, and passwords use a fast hasher (MD5) because PBKDF2 is too slow in
 WebAssembly.
