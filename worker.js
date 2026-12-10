@@ -22,7 +22,13 @@ const ready = (async () => {
   } catch {
     await pyodide.loadPackage("sqlite3"); // unvendored from the standard library in some Pyodide releases
   }
-  await pyodide.pyimport("micropip").install(info.requirements);
+  // Wheels built with the site (packages not from PyPI) are listed by their path relative to the site.
+  const requirements = info.requirements.map((requirement) =>
+    requirement.endsWith(".whl")
+      ? new URL(requirement, location.href).href
+      : requirement,
+  );
+  await pyodide.pyimport("micropip").install(requirements);
 
   progress("Loading the playground");
   const [app, db] = await Promise.all([

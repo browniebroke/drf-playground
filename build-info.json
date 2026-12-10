@@ -4,10 +4,10 @@
     "django==6.1.4",
     "django-filter==26.2",
     "djangorestframework==3.18.3",
-    "drf-spectacular==0.30",
+    "drf-spectacular==0.30.0",
     "tzdata"
   ],
-  "app": "app-63b0f427a165.zip",
-  "db": "db-b7353b818579.sqlite3",
-  "commit": "c69b3bc"
+  "app": "app-91fc957a4440.zip",
+  "db": "db-9016c8cfa535.sqlite3",
+  "commit": "54cf82c"
 }
