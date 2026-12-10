@@ -1,0 +1,36 @@
+name: PR preview
+
+# Deploys each pull request to https://<owner>.github.io/<repo>/pr-preview/pr-<number>/
+# and removes it when the pull request is closed.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  preview:
+    name: Preview
+    # Pull requests from forks get a read-only token and can't push to gh-pages.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: github.event.action != 'closed'
+        with:
+          enable-cache: true
+      - if: github.event.action != 'closed'
+        run: |
+          uv sync --locked
+          uv run python wasm/build.py _site
+      - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          source-dir: _site

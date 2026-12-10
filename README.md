@@ -18,6 +18,39 @@ uv run python manage.py runserver
 
 Tests: `uv run pytest`. Lint: `uv run ruff check . && uv run ruff format .`
 
+## Running in the browser
+
+The `main` branch is also published to GitHub Pages as a static site that runs Django inside the browser
+tab, on [Pyodide](https://pyodide.org/) (Python compiled to WebAssembly). Each pull request gets a preview under
+`pr-preview/pr-<number>/`.
+
+```
+wasm/
+  build.py           # seeds the DB, collects static files, zips the project -> static site
+  wasm_bridge.py     # WSGI bridge + cookie jar, called once per request from the web worker
+  site/
+    index.html, shell.js, shell.css  # page shell: address bar, iframe, relays requests to the worker
+    worker.js        # web worker: loads Pyodide, installs Django/DRF with micropip, runs the bridge
+    sw.js            # service worker: intercepts ./app/<tab-id>/... and forwards to the page
+  e2e/smoke.mjs      # Playwright smoke test of the built site
+drf_playground/settings_wasm.py      # browser-only overrides on top of settings.py
+```
+
+Build locally with `uv run python wasm/build.py _site`, then serve `_site` over HTTP (service workers need
+`localhost` or HTTPS), e.g. `python -m http.server -d _site 8001`.
+
+A Playwright smoke test drives the built site through the main flows (browsing, login, POST/PUT/DELETE, Swagger
+UI, admin, reset, two tabs); CI runs it on every pull request:
+
+```
+cd wasm/e2e && npm ci && npx playwright install chromium && cd ../..
+node wasm/e2e/smoke.mjs http://localhost:8001/
+```
+
+Things that behave differently from the server version: data lives in the tab and resets on reload (or with
+"Reset data"), the session is per tab, and passwords use a fast hasher (MD5) because PBKDF2 is too slow in
+WebAssembly.
+
 ## Layout
 
 ```
