@@ -286,7 +286,7 @@ step("PUT and DELETE from the browsable API (AJAX + CSRF header)", async () => {
   );
 
   // DELETE: button, then the confirmation modal.
-  await a.frame.click("button[data-target='#deleteModal']");
+  await a.frame.click("button[data-bs-target='#deleteModal']");
   await a.frame.click("#deleteModal button.btn-danger");
   await a.frame
     .locator(".response-info", { hasText: "204 No Content" })

@@ -3,9 +3,12 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # Bootstrap 5 demo only: deploy this pull request to its own Fly app (see fly.toml), to compare the server
+  # version with the in-browser preview.
+  pull_request:
 
 concurrency:
-  group: ${{ github.workflow }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
