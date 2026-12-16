@@ -27,7 +27,7 @@ dev = [
 ]
 
 [tool.uv]
-sources.djangorestframework = { url = "https://github.com/browniebroke/django-rest-framework/archive/b7babeb79b96cc9c1d4af2d62f9633be9ab73c5a.zip" }
+sources.djangorestframework = { url = "https://github.com/browniebroke/django-rest-framework/archive/a17a4472e193845bfcab5114b8f8e81a503e4eaa.zip" }
 
 [tool.ruff]
 target-version = "py314"

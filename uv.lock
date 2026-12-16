@@ -128,7 +128,7 @@ dev = [
 requires-dist = [
     { name = "django", specifier = "==6.1.4" },
     { name = "django-filter", specifier = "==26.2" },
-    { name = "djangorestframework", url = "https://github.com/browniebroke/django-rest-framework/archive/b7babeb79b96cc9c1d4af2d62f9633be9ab73c5a.zip" },
+    { name = "djangorestframework", url = "https://github.com/browniebroke/django-rest-framework/archive/a17a4472e193845bfcab5114b8f8e81a503e4eaa.zip" },
     { name = "drf-spectacular", specifier = "==0.30" },
     { name = "granian", specifier = "==2.8.10" },
     { name = "psycopg", extras = ["binary"], specifier = "==3.3.10" },
@@ -145,11 +145,11 @@ dev = [
 [[package]]
 name = "djangorestframework"
 version = "3.18.3"
-source = { url = "https://github.com/browniebroke/django-rest-framework/archive/b7babeb79b96cc9c1d4af2d62f9633be9ab73c5a.zip" }
+source = { url = "https://github.com/browniebroke/django-rest-framework/archive/a17a4472e193845bfcab5114b8f8e81a503e4eaa.zip" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { hash = "sha256:df8c60e782c3c967785cde2c3ca83798455682f8ab6b69c9b1cda144f3bc97bd" }
+sdist = { hash = "sha256:befd7b40136d45805164653c51103755793e1c6b033c276916c74049da91955f" }
 
 [package.metadata]
 requires-dist = [{ name = "django", specifier = ">=5.2" }]
