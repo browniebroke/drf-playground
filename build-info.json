@@ -7,7 +7,7 @@
     "drf-spectacular==0.30.0",
     "tzdata"
   ],
-  "app": "app-7f8be2df3469.zip",
-  "db": "db-20dc71f5e216.sqlite3",
-  "commit": "f284001"
+  "app": "app-1035f092c69e.zip",
+  "db": "db-adb40ff83a27.sqlite3",
+  "commit": "afb5fcc"
 }
